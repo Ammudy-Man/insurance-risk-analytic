@@ -1,0 +1,17 @@
+# Data analysis
+numpy
+pandas
+scipy
+
+# Charts and notebooks
+matplotlib
+seaborn
+jupyter
+
+# Machine learning and model interpretation
+scikit-learn
+xgboost
+shap
+
+# Data version control
+dvc

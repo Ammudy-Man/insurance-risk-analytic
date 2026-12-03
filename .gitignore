@@ -1,0 +1,22 @@
+# Python virtual environments
+.venv/
+venv/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Notebook and tool caches
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+
+# Local secrets and settings
+.env
+.env.*
+
+# DVC local settings and cached data
+.dvc/cache/
+.dvc/config.local
+
+# DVC will add ignore rules for dataset files when you track them.
