@@ -47,6 +47,16 @@ python -m ruff check .
 python -m pytest -q
 ```
 
+## Day 2: load and profile the dataset
+
+Download the course dataset from the assignment handout and extract the CSV
+or text file into `data/`. The loader detects common delimiters, including
+comma-separated CSV and pipe-separated text. It checks the core schema and
+parses the month and financial columns without imputing or removing values.
+
+Open `notebooks/01_eda.ipynb` and run the cells from top to bottom. Do not add
+the raw dataset to Git; the project will track it with DVC in Task 2.
+
 ## Project status
 
 Day 1: repository setup and continuous integration.
