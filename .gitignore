@@ -19,4 +19,7 @@ __pycache__/
 .dvc/cache/
 .dvc/config.local
 
+# Downloaded raw datasets stay local until they are added to DVC.
+/data/raw/
+
 # DVC will add ignore rules for dataset files when you track them.

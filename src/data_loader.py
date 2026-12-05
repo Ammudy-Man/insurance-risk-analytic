@@ -7,12 +7,13 @@ from pathlib import Path
 
 import pandas as pd
 
-REQUIRED_COLUMNS = {
-    "PolicyID",
-    "TransactionMonth",
-    "TotalPremium",
-    "TotalClaims",
+CORE_COLUMN_ALIASES = {
+    "PolicyID": ("PolicyID", "ID"),
+    "TransactionMonth": ("TransactionMonth", "Date_last_renewal"),
+    "TotalPremium": ("TotalPremium", "Premium"),
+    "TotalClaims": ("TotalClaims", "Cost_claims_year"),
 }
+OPTIONAL_COLUMN_ALIASES = {"ClaimsCount": ("ClaimsCount", "N_claims_year")}
 FINANCIAL_COLUMNS = ("TotalPremium", "TotalClaims")
 POSSIBLE_SEPARATORS = (",", "|", "\t", ";")
 
@@ -46,11 +47,12 @@ def load_insurance_data(
     *,
     separator: str | None = None,
 ) -> pd.DataFrame:
-    """Read insurance data and normalize core date and financial columns.
+    """Read insurance data and add normalized core columns.
 
     CSV and text files are supported. Archives should be extracted first.
-    No missing values are imputed or removed here; the EDA should document
-    those decisions before cleaning begins.
+    The course schema and the public Mendeley motor portfolio schema are
+    recognized. Source columns are retained; normalized columns are added
+    when the source uses alternate names. No values are imputed or removed.
     """
     file_path = Path(path)
     if not file_path.is_file():
@@ -70,20 +72,39 @@ def load_insurance_data(
         duplicates = data.columns[data.columns.duplicated()].tolist()
         raise ValueError(f"Duplicate column names after trimming: {duplicates}")
 
-    missing_columns = sorted(REQUIRED_COLUMNS.difference(data.columns))
+    missing_columns = [
+        canonical
+        for canonical, aliases in CORE_COLUMN_ALIASES.items()
+        if not any(alias in data.columns for alias in aliases)
+    ]
     if missing_columns:
         raise ValueError(
-            "Dataset is missing required columns: " + ", ".join(missing_columns)
+            "Dataset is missing required columns (or recognized aliases): "
+            + ", ".join(missing_columns)
         )
+
+    for canonical, aliases in CORE_COLUMN_ALIASES.items():
+        if canonical not in data.columns:
+            source = next(alias for alias in aliases if alias in data.columns)
+            data[canonical] = data[source]
+
+    for canonical, aliases in OPTIONAL_COLUMN_ALIASES.items():
+        if canonical not in data.columns:
+            source = next((alias for alias in aliases if alias in data.columns), None)
+            if source is not None:
+                data[canonical] = data[source]
 
     # Parse dates and financial measures without silently filling bad values.
     data["TransactionMonth"] = pd.to_datetime(
         data["TransactionMonth"],
         errors="coerce",
         utc=True,
+        dayfirst=True,
     )
     for column in FINANCIAL_COLUMNS:
         data[column] = pd.to_numeric(data[column], errors="coerce")
+    if "ClaimsCount" in data.columns:
+        data["ClaimsCount"] = pd.to_numeric(data["ClaimsCount"], errors="coerce")
 
     return data
 

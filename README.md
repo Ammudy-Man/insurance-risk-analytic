@@ -2,14 +2,29 @@
 
 ## Project goal
 
-Explore South African auto-insurance policy and claim data, identify risk
-patterns, and build models that can support risk-based pricing.
+Explore motor-insurance policy and claim data, identify risk patterns, and
+build models that can support risk-based pricing.
 
 ## Data
 
-The course dataset covers insurance policies, clients, vehicles, premiums,
-and claims. The dataset will be versioned with DVC as part of the project.
-Do not add raw dataset files directly to Git.
+The project currently uses the public [Dataset of an actual motor vehicle
+insurance portfolio](https://doi.org/10.17632/5cxyb5fp4f.2), shared by Josep
+Lledó and Jose M. Pavía. It contains 105,555 policy-period rows and 30 columns
+from a Spanish insurer, covering November 2015 through December 2018. Premium
+and claim amounts are in euros. The Mendeley Data record lists a CC BY 4.0
+license.
+
+Download the main CSV into `data/raw/motor_vehicle_insurance.csv` from the
+[dataset file link](https://data.mendeley.com/public-files/datasets/5cxyb5fp4f/files/e83f1f20-b93e-4971-97a4-5c9a2b7baeef/file_downloaded). The raw data is ignored by Git and can be added to DVC later.
+
+```powershell
+New-Item -ItemType Directory -Force data/raw
+Invoke-WebRequest -Uri "https://data.mendeley.com/public-files/datasets/5cxyb5fp4f/files/e83f1f20-b93e-4971-97a4-5c9a2b7baeef/file_downloaded" -OutFile "data/raw/motor_vehicle_insurance.csv"
+```
+
+This dataset is a substitute, not the South African course dataset. It does
+not contain South African province/postcode or gender fields, so findings that
+depend on those assignment variables cannot be reproduced with this file.
 
 ## Key measures
 
@@ -49,10 +64,10 @@ python -m pytest -q
 
 ## Day 2: load and profile the dataset
 
-Download the course dataset from the assignment handout and extract the CSV
-or text file into `data/`. The loader detects common delimiters, including
-comma-separated CSV and pipe-separated text. It checks the core schema and
-parses the month and financial columns without imputing or removing values.
+Download the linked CSV into `data/raw/`. The loader detects common delimiters
+and maps the dataset's `ID`, `Date_last_renewal`, `Premium`, and
+`Cost_claims_year` fields to the project's normalized names. It keeps the
+original fields and does not impute or remove values.
 
 Open `notebooks/01_eda.ipynb` and run the cells from top to bottom. Do not add
 the raw dataset to Git; the project will track it with DVC in Task 2.
