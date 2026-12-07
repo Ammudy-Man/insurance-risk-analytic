@@ -18,3 +18,20 @@ This substitute does not include South African provinces/postcodes or gender.
 It can support claim-frequency, claim-cost, premium, vehicle-risk, and
 policyholder-age analysis, but it cannot answer assignment questions that
 require those missing fields.
+
+## Day 3 cleaning policy
+
+- Keep the raw CSV unchanged; cleaning writes a separate file under
+  `data/processed/`.
+- Remove only exact duplicate rows. Repeated `ID` values are kept because an
+  ID can occur in multiple policy periods.
+- Parse date columns and validate the required ID, period, premium, and claim
+  fields. Stop and review invalid required values instead of silently filling
+  or deleting them.
+- Preserve missing `Length`, `Type_fuel`, and `Date_lapse` values. Do not infer
+  a no-lapse status from a missing lapse date or recode `Lapse` as binary.
+- Keep large claim costs until they are checked against policy context; do not
+  cap outliers during this cleaning pass.
+
+Run `notebooks/02_data_cleaning.ipynb` to apply these rules and save the
+cleaned local CSV. The processed data folder is ignored by Git.

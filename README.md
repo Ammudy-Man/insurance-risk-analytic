@@ -72,6 +72,16 @@ original fields and does not impute or remove values.
 Open `notebooks/01_eda.ipynb` and run the cells from top to bottom. Do not add
 the raw dataset to Git; the project will track it with DVC in Task 2.
 
+## Day 3: clean data conservatively
+
+Run `notebooks/02_data_cleaning.ipynb`. The cleaning function removes only
+exact duplicate rows, parses date columns, checks required fields and
+non-negative premium/claim measures, and writes a separate CSV under
+`data/processed/`. It preserves missing values and the original raw data.
+Review `data/README.md` for the cleaning decisions and their reasons.
+
 ## Project status
 
 Day 1: repository setup and continuous integration.
+Day 2: alternate insurance dataset loaded and profiled.
+Day 3: conservative cleaning workflow prepared; run the cleaning notebook.
