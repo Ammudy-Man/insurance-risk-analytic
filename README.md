@@ -80,8 +80,17 @@ non-negative premium/claim measures, and writes a separate CSV under
 `data/processed/`. It preserves missing values and the original raw data.
 Review `data/README.md` for the cleaning decisions and their reasons.
 
+## Day 4: engineer features
+
+Run `notebooks/03_feature_engineering.ipynb`. It creates age, tenure, renewal
+month, claim indicator, average claim cost, and loss-ratio fields. The notebook
+reports invalid date intervals and saves a separate feature table under
+`data/processed/`. Keep claim-derived outcomes out of a future claim model's
+predictor columns; see `data/feature_definitions.md`.
+
 ## Project status
 
 Day 1: repository setup and continuous integration.
 Day 2: alternate insurance dataset loaded and profiled.
 Day 3: conservative cleaning workflow prepared; run the cleaning notebook.
+Day 4: feature engineering workflow prepared; run the feature notebook.
