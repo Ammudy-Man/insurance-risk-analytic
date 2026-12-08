@@ -108,6 +108,10 @@ This first baseline does not test performance on future years.
 
 Run `notebooks/06_temporal_threshold_evaluation.ipynb` to fit on earlier renewal months, select a score threshold on validation months, and evaluate on the latest months. The notebook saves monthly claim frequency, threshold tradeoffs, and temporal holdout metrics under `reports/`. The late-period claim rate changes sharply; see `reports/day7_temporal_evaluation_notes.md` and the dataset run-off limitation before interpreting results.
 
+## Day 8: compare candidate models
+
+Run `notebooks/07_model_comparison.ipynb` to compare the logistic baseline with a shallow decision tree using chronological training and validation windows. The latest test period is not used for model selection. The notebook saves validation metrics and grouped tree importance under `reports/`; see `reports/day8_model_comparison_notes.md` for results and limitations.
+
 ## Project status
 
 Day 1: repository setup and continuous integration.
@@ -117,3 +121,4 @@ Day 4: feature engineering workflow prepared; run the feature notebook.
 Day 5: exploratory risk comparisons prepared; run the risk analysis notebook.
 Day 6: grouped holdout baseline evaluated; see `reports/day6_baseline_notes.md`.
 Day 7: temporal split and threshold evaluation completed; see `reports/day7_temporal_evaluation_notes.md`.
+Day 8: logistic and shallow-tree validation comparison completed; see `reports/day8_model_comparison_notes.md`.

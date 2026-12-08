@@ -226,6 +226,10 @@ class BalancedLogisticBaseline:
         self.classifier.fit(encoded, y)
         return self
 
+    def transform(self, X: pd.DataFrame) -> pd.DataFrame:
+        """Apply preprocessing learned from the training frame."""
+        return self._encode(X, fit=False)
+
     def predict(self, X: pd.DataFrame) -> pd.Series:
         """Predict claim classes at a 0.5 threshold."""
         encoded = self._encode(X, fit=False)
