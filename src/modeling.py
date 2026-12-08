@@ -89,6 +89,82 @@ def split_by_policy_group(
     )
 
 
+def split_by_time(
+    data: pd.DataFrame,
+    *,
+    date_column: str = "TransactionMonth",
+    train_fraction: float = 0.70,
+    validation_fraction: float = 0.15,
+) -> tuple[
+    pd.DataFrame,
+    pd.DataFrame,
+    pd.DataFrame,
+    pd.Series,
+    pd.Series,
+    pd.Series,
+    dict[str, object],
+]:
+    """Split complete calendar months into train, validation, and test periods.
+
+    Earlier months train the model, the next months select a probability
+    threshold, and the latest months are reserved for a final future-period
+    evaluation. Policy IDs may repeat across time, but are never predictors.
+    """
+    predictors = [*NUMERIC_FEATURES, *CATEGORICAL_FEATURES]
+    required = [*predictors, TARGET_COLUMN, date_column]
+    missing = [column for column in required if column not in data.columns]
+    if missing:
+        raise ValueError("Missing modeling columns: " + ", ".join(missing))
+    if data[TARGET_COLUMN].isna().any():
+        raise ValueError("Target column must not contain missing values.")
+    if not 0 < train_fraction < 1 or not 0 < validation_fraction < 1:
+        raise ValueError("Train and validation fractions must each be between 0 and 1.")
+    if train_fraction + validation_fraction >= 1:
+        raise ValueError("Train and validation fractions must sum to less than 1.")
+
+    dates = pd.to_datetime(data[date_column], errors="coerce", utc=True)
+    if dates.isna().any():
+        raise ValueError(f"Date column {date_column!r} has missing or invalid values.")
+    months = dates.dt.strftime("%Y-%m")
+    ordered_months = sorted(months.unique())
+    if len(ordered_months) < 3:
+        raise ValueError("At least three distinct months are needed for a time split.")
+
+    train_end = int(len(ordered_months) * train_fraction)
+    validation_end = int(len(ordered_months) * (train_fraction + validation_fraction))
+    if train_end < 1 or validation_end <= train_end or validation_end >= len(ordered_months):
+        raise ValueError("Fractions do not leave at least one month in each split.")
+    train_months = ordered_months[:train_end]
+    validation_months = ordered_months[train_end:validation_end]
+    test_months = ordered_months[validation_end:]
+
+    X = data[predictors].copy()
+    for column in NUMERIC_FEATURES:
+        X[column] = pd.to_numeric(X[column], errors="coerce").astype("float64")
+    y = pd.to_numeric(data[TARGET_COLUMN], errors="raise").astype("int8")
+
+    train_mask = months.isin(train_months)
+    validation_mask = months.isin(validation_months)
+    test_mask = months.isin(test_months)
+    split_info = {
+        "train_months": (train_months[0], train_months[-1]),
+        "validation_months": (validation_months[0], validation_months[-1]),
+        "test_months": (test_months[0], test_months[-1]),
+        "train_month_count": len(train_months),
+        "validation_month_count": len(validation_months),
+        "test_month_count": len(test_months),
+    }
+    return (
+        X.loc[train_mask].copy(),
+        X.loc[validation_mask].copy(),
+        X.loc[test_mask].copy(),
+        y.loc[train_mask].copy(),
+        y.loc[validation_mask].copy(),
+        y.loc[test_mask].copy(),
+        split_info,
+    )
+
+
 class BalancedLogisticBaseline:
     """Pandas preprocessing plus scikit-learn logistic regression.
 
@@ -170,6 +246,28 @@ def build_baseline_models() -> dict[str, object]:
     return {
         "majority_class": DummyClassifier(strategy="most_frequent"),
         "balanced_logistic_regression": BalancedLogisticBaseline(),
+    }
+
+
+def evaluate_at_threshold(
+    y: pd.Series,
+    probabilities: pd.Series,
+    threshold: float,
+) -> dict[str, float | int]:
+    """Calculate classification metrics at an explicit probability threshold."""
+    predicted = (probabilities >= threshold).astype("int8")
+    matrix = confusion_matrix(y, predicted, labels=[0, 1]).astype(int)
+    return {
+        "threshold": float(threshold),
+        "accuracy": float(accuracy_score(y, predicted)),
+        "balanced_accuracy": float(balanced_accuracy_score(y, predicted)),
+        "precision": float(precision_score(y, predicted, zero_division=0)),
+        "recall": float(recall_score(y, predicted, zero_division=0)),
+        "f1": float(f1_score(y, predicted, zero_division=0)),
+        "true_negative": int(matrix[0, 0]),
+        "false_positive": int(matrix[0, 1]),
+        "false_negative": int(matrix[1, 0]),
+        "true_positive": int(matrix[1, 1]),
     }
 
 

@@ -104,6 +104,10 @@ keeps each `PolicyID` in one partition, and preprocessing is fitted on
 training data only. Metrics and confusion matrices are saved under `reports/`.
 This first baseline does not test performance on future years.
 
+## Day 7: future-period evaluation
+
+Run `notebooks/06_temporal_threshold_evaluation.ipynb` to fit on earlier renewal months, select a score threshold on validation months, and evaluate on the latest months. The notebook saves monthly claim frequency, threshold tradeoffs, and temporal holdout metrics under `reports/`. The late-period claim rate changes sharply; see `reports/day7_temporal_evaluation_notes.md` and the dataset run-off limitation before interpreting results.
+
 ## Project status
 
 Day 1: repository setup and continuous integration.
@@ -112,3 +116,4 @@ Day 3: conservative cleaning workflow prepared; run the cleaning notebook.
 Day 4: feature engineering workflow prepared; run the feature notebook.
 Day 5: exploratory risk comparisons prepared; run the risk analysis notebook.
 Day 6: grouped holdout baseline evaluated; see `reports/day6_baseline_notes.md`.
+Day 7: temporal split and threshold evaluation completed; see `reports/day7_temporal_evaluation_notes.md`.
