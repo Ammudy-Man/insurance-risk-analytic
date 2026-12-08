@@ -96,6 +96,14 @@ saves four grouped summary tables under `reports/` and documents the initial
 findings in `reports/day5_risk_summary.md`. Interpret the results as
 descriptive associations and check group sizes, especially for rare categories.
 
+## Day 6: baseline claim model
+
+Run `notebooks/05_baseline_model.ipynb` to compare a majority-class benchmark
+with class-weighted logistic regression for `HasClaim`. The grouped holdout
+keeps each `PolicyID` in one partition, and preprocessing is fitted on
+training data only. Metrics and confusion matrices are saved under `reports/`.
+This first baseline does not test performance on future years.
+
 ## Project status
 
 Day 1: repository setup and continuous integration.
@@ -103,3 +111,4 @@ Day 2: alternate insurance dataset loaded and profiled.
 Day 3: conservative cleaning workflow prepared; run the cleaning notebook.
 Day 4: feature engineering workflow prepared; run the feature notebook.
 Day 5: exploratory risk comparisons prepared; run the risk analysis notebook.
+Day 6: grouped holdout baseline evaluated; see `reports/day6_baseline_notes.md`.
