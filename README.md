@@ -88,9 +88,18 @@ reports invalid date intervals and saves a separate feature table under
 `data/processed/`. Keep claim-derived outcomes out of a future claim model's
 predictor columns; see `data/feature_definitions.md`.
 
+## Day 5: explore portfolio risk patterns
+
+Run `notebooks/04_risk_analysis.ipynb` to compare claim frequency and aggregate
+loss ratio by vehicle risk code, area code, fuel code, and driver age band. It
+saves four grouped summary tables under `reports/` and documents the initial
+findings in `reports/day5_risk_summary.md`. Interpret the results as
+descriptive associations and check group sizes, especially for rare categories.
+
 ## Project status
 
 Day 1: repository setup and continuous integration.
 Day 2: alternate insurance dataset loaded and profiled.
 Day 3: conservative cleaning workflow prepared; run the cleaning notebook.
 Day 4: feature engineering workflow prepared; run the feature notebook.
+Day 5: exploratory risk comparisons prepared; run the risk analysis notebook.
