@@ -112,13 +112,18 @@ Run `notebooks/06_temporal_threshold_evaluation.ipynb` to fit on earlier renewal
 
 Run `notebooks/07_model_comparison.ipynb` to compare the logistic baseline with a shallow decision tree using chronological training and validation windows. The latest test period is not used for model selection. The notebook saves validation metrics and grouped tree importance under `reports/`; see `reports/day8_model_comparison_notes.md` for results and limitations.
 
+## Day 9: model card and recommendations
+
+Review `reports/day9_model_card.md` for the intended educational use, evidence, limitations, and recommendations. The project does not claim production readiness; the time trend and possible claim run-off need to be addressed before any operational use.
+
 ## Project status
 
 Day 1: repository setup and continuous integration.
 Day 2: alternate insurance dataset loaded and profiled.
-Day 3: conservative cleaning workflow prepared; run the cleaning notebook.
-Day 4: feature engineering workflow prepared; run the feature notebook.
-Day 5: exploratory risk comparisons prepared; run the risk analysis notebook.
+Day 3: conservative cleaning workflow completed; see `notebooks/02_data_cleaning.ipynb`.
+Day 4: feature engineering completed; see `notebooks/03_feature_engineering.ipynb`.
+Day 5: exploratory risk comparisons completed; see `reports/day5_risk_summary.md`.
 Day 6: grouped holdout baseline evaluated; see `reports/day6_baseline_notes.md`.
 Day 7: temporal split and threshold evaluation completed; see `reports/day7_temporal_evaluation_notes.md`.
 Day 8: logistic and shallow-tree validation comparison completed; see `reports/day8_model_comparison_notes.md`.
+Day 9: model card and recommendations completed; see `reports/day9_model_card.md`.
