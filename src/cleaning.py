@@ -78,7 +78,9 @@ def clean_insurance_data(
                 f"Found {int(invalid_values.sum())} non-numeric values in {column}."
             )
         if numeric.lt(0).any():
-            raise ValueError(f"Found negative values in {column}; review before cleaning.")
+            raise ValueError(
+                f"Found negative values in {column}; review before cleaning."
+            )
 
         cleaned[column] = numeric
 

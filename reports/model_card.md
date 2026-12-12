@@ -55,6 +55,6 @@ Logistic regression is retained as the ranking reference because it had the high
 
 ## Repository evidence
 
-- Day 6 grouped baseline: `notebooks/05_baseline_model.ipynb` and `reports/day6_baseline_notes.md`.
-- Day 7 temporal and threshold analysis: `notebooks/06_temporal_threshold_evaluation.ipynb` and `reports/day7_temporal_evaluation_notes.md`.
-- Day 8 candidate comparison: `notebooks/07_model_comparison.ipynb` and `reports/day8_model_comparison_notes.md`.
+- Day 6 grouped baseline: `notebooks/05_baseline_model.ipynb` and `reports/baseline_model_evaluation.md`.
+- Day 7 temporal and threshold analysis: `notebooks/06_temporal_threshold_evaluation.ipynb` and `reports/temporal_model_evaluation.md`.
+- Day 8 candidate comparison: `notebooks/07_model_comparison.ipynb` and `reports/model_comparison_summary.md`.

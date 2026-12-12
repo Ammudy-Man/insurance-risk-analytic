@@ -28,14 +28,20 @@ def detect_separator(path: str | Path) -> str:
         raise ValueError(f"The data file is empty: {file_path}")
 
     try:
-        return csv.Sniffer().sniff(
-            sample,
-            delimiters="".join(POSSIBLE_SEPARATORS),
-        ).delimiter
+        return (
+            csv.Sniffer()
+            .sniff(
+                sample,
+                delimiters="".join(POSSIBLE_SEPARATORS),
+            )
+            .delimiter
+        )
     except csv.Error:
         # Fall back to the most common delimiter in the first non-empty line.
         first_line = next(line for line in sample.splitlines() if line.strip())
-        counts = {separator: first_line.count(separator) for separator in POSSIBLE_SEPARATORS}
+        counts = {
+            separator: first_line.count(separator) for separator in POSSIBLE_SEPARATORS
+        }
         separator, count = max(counts.items(), key=lambda item: item[1])
         if count == 0:
             raise ValueError("Could not detect a delimiter in the data file.")

@@ -39,7 +39,9 @@ def engineer_insurance_features(
     )
     missing_columns = [column for column in required_columns if column not in data]
     if missing_columns:
-        raise ValueError("Missing feature source columns: " + ", ".join(missing_columns))
+        raise ValueError(
+            "Missing feature source columns: " + ", ".join(missing_columns)
+        )
 
     unparsed_dates = [
         column
@@ -49,8 +51,7 @@ def engineer_insurance_features(
     if unparsed_dates:
         raise TypeError(
             "Run clean_insurance_data before feature engineering; these dates "
-            "are not parsed: "
-            + ", ".join(unparsed_dates)
+            "are not parsed: " + ", ".join(unparsed_dates)
         )
 
     features = data.copy()
@@ -68,9 +69,7 @@ def engineer_insurance_features(
         reference_date.dt.year - birth_date.dt.year - before_birthday.astype("int64")
     ).astype("Int64")
 
-    license_days = (
-        reference_date - features["Date_driving_licence"]
-    ).dt.days
+    license_days = (reference_date - features["Date_driving_licence"]).dt.days
     invalid_license_intervals = license_days < 0
     features["YearsLicensed"] = (license_days / 365.25).where(
         ~invalid_license_intervals

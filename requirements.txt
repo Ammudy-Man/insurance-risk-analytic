@@ -15,3 +15,6 @@ shap
 
 # Data version control
 dvc
+
+# Interactive dashboard
+streamlit

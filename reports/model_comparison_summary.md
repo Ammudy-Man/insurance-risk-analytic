@@ -20,4 +20,4 @@ The decision tree's grouped impurity importance is concentrated in `PolicyTenure
 
 ## Limitations
 
-This validation window is only six months, and the underlying dataset shows a strong time trend in observed claim frequency. The dataset authors note that recent claims were still developing when the data was extracted, so the newest observations may be immature ([dataset article](https://doi.org/10.1007/s13385-024-00398-0)). No latest-test scores were used for this Day 8 model comparison. See `day8_model_comparison.csv` and `day8_tree_feature_importance.csv` for the full outputs.
+This validation window is only six months, and the underlying dataset shows a strong time trend in observed claim frequency. The dataset authors note that recent claims were still developing when the data was extracted, so the newest observations may be immature ([dataset article](https://doi.org/10.1007/s13385-024-00398-0)). No latest-test scores were used for this Day 8 model comparison. See `model_validation_comparison.csv` and `decision_tree_feature_importance.csv` for the full outputs.

@@ -15,7 +15,7 @@ Predictors exclude IDs, premium fields, current or historical claim outcome fiel
 | Majority class | 0.500 | 0.188 | 0.500 | 0.000 | 0.000 | 0.000 | 0.812 |
 | Balanced logistic regression | 0.665 | 0.308 | 0.616 | 0.262 | 0.664 | 0.375 | 0.585 |
 
-The logistic model ranks claim rows better than the majority benchmark on this holdout. At the default 0.5 cutoff it catches 2,640 of 3,973 claim rows (recall 66.4%) and flags 7,453 non-claim rows as claims. Its accuracy is lower than the majority benchmark, showing why accuracy alone is misleading for this imbalanced target. The confusion matrices are in `day6_confusion_matrices.csv`; full metrics are in `day6_baseline_metrics.csv`.
+The logistic model ranks claim rows better than the majority benchmark on this holdout. At the default 0.5 cutoff it catches 2,640 of 3,973 claim rows (recall 66.4%) and flags 7,453 non-claim rows as claims. Its accuracy is lower than the majority benchmark, showing why accuracy alone is misleading for this imbalanced target. The confusion matrices are in `baseline_confusion_matrices.csv`; full metrics are in `baseline_model_metrics.csv`.
 
 ## Limitations
 

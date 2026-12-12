@@ -33,8 +33,7 @@ def test_load_insurance_data_reads_csv_and_normalizes_core_types(tmp_path):
 def test_load_insurance_data_detects_pipe_delimiter(tmp_path):
     data_path = tmp_path / "insurance.txt"
     data_path.write_text(
-        "PolicyID|TransactionMonth|TotalPremium|TotalClaims\n"
-        "P1|2015-02-01|100|0\n",
+        "PolicyID|TransactionMonth|TotalPremium|TotalClaims\nP1|2015-02-01|100|0\n",
         encoding="utf-8",
     )
 

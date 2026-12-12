@@ -29,7 +29,7 @@ Imputation, numeric scaling, and categorical encoding are learned from training 
 - Total premium is **€33.34 million** and total claim cost is **€16.21 million**, for a historical aggregate loss ratio of **48.61%**.
 - Claim frequency varies across recorded vehicle-risk codes: code 1 is **7.57%** (8,502 rows), code 2 **22.81%** (13,212), code 3 **19.26%** (82,990), and code 4 **0.12%** (851 rows, only one claim).
 - Claim frequency is **26.41%** for drivers aged 18–24 and **13.29%** for drivers aged 65 or older.
-- Area and fuel code differences are documented in `reports/day5_risk_summary.md`. Source codes are retained as recorded; small groups and missing values require care.
+- Area and fuel code differences are documented in `reports/portfolio_risk_summary.md`. Source codes are retained as recorded; small groups and missing values require care.
 
 These patterns describe this sample only. They do not demonstrate that a variable causes claims or should determine a price.
 
@@ -60,7 +60,7 @@ Before any operational use, obtain mature claim outcomes, confirm exposure and t
 
 1. Download the source CSV to `data/raw/motor_vehicle_insurance.csv` using the instructions in the repository README. Raw and processed data are ignored by Git; the repository does not have a shared DVC storage remote configured.
 2. Install the listed dependencies in a virtual environment.
-3. Run notebooks in order: `01_eda.ipynb`, `02_data_cleaning.ipynb`, `03_feature_engineering.ipynb`, `04_risk_analysis.ipynb`, `05_baseline_model.ipynb`, `06_temporal_threshold_evaluation.ipynb`, then `07_model_comparison.ipynb`.
+3. Run notebooks in order: `01_exploratory_data_analysis.ipynb`, `02_data_cleaning.ipynb`, `03_feature_engineering.ipynb`, `04_risk_analysis.ipynb`, `05_baseline_model.ipynb`, `06_temporal_threshold_evaluation.ipynb`, then `07_model_comparison.ipynb`.
 4. Review the saved tables and notes under `reports/` alongside notebook outputs.
 
-The main project artifacts are linked from the [repository README](../README.md). The model card is in `reports/day9_model_card.md`.
+The main project artifacts are linked from the [repository README](../README.md). The model card is in `reports/model_card.md`.
