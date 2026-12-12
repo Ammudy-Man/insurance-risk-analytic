@@ -85,7 +85,7 @@ def clean_insurance_data(
     report: dict[str, int | list[str]] = {
         "rows_before": int(rows_before),
         "exact_duplicates_removed": exact_duplicates_removed,
-        "rows_after": int(len(cleaned)),
+        "rows_after": len(cleaned),
         "missing_values_before": missing_before,
         "missing_values_after": int(cleaned.isna().sum().sum()),
         "date_columns_parsed": parsed_date_columns,

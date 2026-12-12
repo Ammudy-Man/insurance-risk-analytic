@@ -98,7 +98,7 @@ def engineer_insurance_features(
     features["LossRatio"] = (claim_cost / premium).where(premium > 0)
 
     feature_report = {
-        "rows": int(len(features)),
+        "rows": len(features),
         "negative_license_intervals": int(invalid_license_intervals.sum()),
         "negative_policy_tenure_intervals": int(invalid_tenure_intervals.sum()),
         "negative_vehicle_ages": int(invalid_vehicle_ages.sum()),

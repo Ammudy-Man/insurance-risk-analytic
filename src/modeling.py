@@ -220,7 +220,7 @@ class BalancedLogisticBaseline:
             raise RuntimeError("Fit the model before encoding prediction data.")
         return encoded.reindex(columns=self.encoded_columns, fill_value=0.0)
 
-    def fit(self, X: pd.DataFrame, y: pd.Series) -> "BalancedLogisticBaseline":
+    def fit(self, X: pd.DataFrame, y: pd.Series) -> BalancedLogisticBaseline:
         """Learn preprocessing and fit the class-weighted logistic model."""
         encoded = self._encode(X, fit=True)
         self.classifier.fit(encoded, y)
