@@ -1,0 +1,3 @@
+model,true_negative,false_positive,false_negative,true_positive
+majority_class,17197,0,3973,0
+balanced_logistic_regression,9744,7453,1333,2640
