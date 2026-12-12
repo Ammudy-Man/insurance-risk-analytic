@@ -2,20 +2,25 @@
 
 ## Project goal
 
-Explore motor-insurance policy and claim data, identify risk patterns, and
-build models that can support risk-based pricing.
+Build a reproducible educational workflow to explore motor-insurance policy
+and claim data, describe historical patterns, and compare baseline claim models.
+The results are not validated for pricing or underwriting decisions.
 
 ## Data
 
 The project currently uses the public [Dataset of an actual motor vehicle
 insurance portfolio](https://doi.org/10.17632/5cxyb5fp4f.2), shared by Josep
 Lledó and Jose M. Pavía. It contains 105,555 policy-period rows and 30 columns
-from a Spanish insurer, covering November 2015 through December 2018. Premium
+from a Spanish insurer. The published description covers November 2015 through
+December 2018; the loaded CSV has renewal dates through November 2018. Premium
 and claim amounts are in euros. The Mendeley Data record lists a CC BY 4.0
 license.
 
 Download the main CSV into `data/raw/motor_vehicle_insurance.csv` from the
-[dataset file link](https://data.mendeley.com/public-files/datasets/5cxyb5fp4f/files/e83f1f20-b93e-4971-97a4-5c9a2b7baeef/file_downloaded). The raw data is ignored by Git and can be added to DVC later.
+[dataset file link](https://data.mendeley.com/public-files/datasets/5cxyb5fp4f/files/e83f1f20-b93e-4971-97a4-5c9a2b7baeef/file_downloaded). Raw and processed data are ignored by Git.
+
+No shared DVC storage remote is configured, so collaborators must download
+the CSV separately.
 
 ```powershell
 New-Item -ItemType Directory -Force data/raw
@@ -42,14 +47,14 @@ Handle policies with zero premium carefully when calculating loss ratio.
 src/                       Reusable Python code
 tests/                     Automated tests
 notebooks/                 Analysis and modeling notebooks
-data/                      Dataset files managed with DVC
+data/                      Local raw and processed files (Git-ignored)
 reports/                   Project findings and recommendations
 ```
 
 ## Set up on Windows PowerShell
 
 ```powershell
-py -3.11 -m venv .venv
+py -3.15 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt -r requirements-dev.txt
@@ -69,8 +74,9 @@ and maps the dataset's `ID`, `Date_last_renewal`, `Premium`, and
 `Cost_claims_year` fields to the project's normalized names. It keeps the
 original fields and does not impute or remove values.
 
-Open `notebooks/01_eda.ipynb` and run the cells from top to bottom. Do not add
-the raw dataset to Git; the project will track it with DVC in Task 2.
+Open `notebooks/01_eda.ipynb` and run the cells from top to bottom. Do not
+add the raw CSV to Git. The current repository has no shared DVC remote;
+collaborators should download the source file locally.
 
 ## Day 3: clean data conservatively
 
@@ -116,6 +122,10 @@ Run `notebooks/07_model_comparison.ipynb` to compare the logistic baseline with 
 
 Review `reports/day9_model_card.md` for the intended educational use, evidence, limitations, and recommendations. The project does not claim production readiness; the time trend and possible claim run-off need to be addressed before any operational use.
 
+## Final report
+
+Read [`reports/final_project_report.md`](reports/final_project_report.md) for the complete objective, methods, results, interpretation, limitations, and reproduction steps. This project is an educational analysis and does not establish a production-ready pricing model.
+
 ## Project status
 
 Day 1: repository setup and continuous integration.
@@ -127,3 +137,4 @@ Day 6: grouped holdout baseline evaluated; see `reports/day6_baseline_notes.md`.
 Day 7: temporal split and threshold evaluation completed; see `reports/day7_temporal_evaluation_notes.md`.
 Day 8: logistic and shallow-tree validation comparison completed; see `reports/day8_model_comparison_notes.md`.
 Day 9: model card and recommendations completed; see `reports/day9_model_card.md`.
+Day 10: final project report and handoff completed; see `reports/final_project_report.md`.
