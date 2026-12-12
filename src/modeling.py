@@ -65,7 +65,9 @@ def split_by_policy_group(
     if missing:
         raise ValueError("Missing modeling columns: " + ", ".join(missing))
     if data[TARGET_COLUMN].isna().any() or data[GROUP_COLUMN].isna().any():
-        raise ValueError("Target and policy group columns must not contain missing values.")
+        raise ValueError(
+            "Target and policy group columns must not contain missing values."
+        )
 
     X = data[predictors].copy()
     for column in NUMERIC_FEATURES:
@@ -132,7 +134,11 @@ def split_by_time(
 
     train_end = int(len(ordered_months) * train_fraction)
     validation_end = int(len(ordered_months) * (train_fraction + validation_fraction))
-    if train_end < 1 or validation_end <= train_end or validation_end >= len(ordered_months):
+    if (
+        train_end < 1
+        or validation_end <= train_end
+        or validation_end >= len(ordered_months)
+    ):
         raise ValueError("Fractions do not leave at least one month in each split.")
     train_months = ordered_months[:train_end]
     validation_months = ordered_months[train_end:validation_end]
@@ -193,8 +199,14 @@ class BalancedLogisticBaseline:
             self.numeric_medians = numeric.median().fillna(0.0)
             imputed_numeric = numeric.fillna(self.numeric_medians)
             self.numeric_means = imputed_numeric.mean()
-            self.numeric_scales = imputed_numeric.std(ddof=0).replace(0, 1.0).fillna(1.0)
-        if self.numeric_medians is None or self.numeric_means is None or self.numeric_scales is None:
+            self.numeric_scales = (
+                imputed_numeric.std(ddof=0).replace(0, 1.0).fillna(1.0)
+            )
+        if (
+            self.numeric_medians is None
+            or self.numeric_means is None
+            or self.numeric_scales is None
+        ):
             raise RuntimeError("Fit the model before encoding prediction data.")
 
         imputed_numeric = numeric.fillna(self.numeric_medians)
@@ -205,8 +217,12 @@ class BalancedLogisticBaseline:
             values = data[column].astype("string")
             if fit:
                 mode = values.dropna().mode()
-                self.categorical_modes[column] = str(mode.iloc[0]) if not mode.empty else "Missing"
-            categorical[column] = values.fillna(self.categorical_modes[column]).astype(str)
+                self.categorical_modes[column] = (
+                    str(mode.iloc[0]) if not mode.empty else "Missing"
+                )
+            categorical[column] = values.fillna(self.categorical_modes[column]).astype(
+                str
+            )
         encoded_categorical = pd.get_dummies(
             categorical,
             columns=list(CATEGORICAL_FEATURES),

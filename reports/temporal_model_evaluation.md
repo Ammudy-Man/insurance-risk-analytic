@@ -24,4 +24,4 @@ The dataset article states that the data was extracted in 2019, contains claims 
 
 This is a single chronological split of the Spanish substitute dataset. The class-weighted model's output scores have not been shown to be calibrated probabilities. Do not present the selected threshold as business-optimal; claim maturity, calibration, repeated temporal validation, and the financial costs of false positives and false negatives need review first.
 
-See `day7_monthly_claim_frequency.csv`, `day7_validation_thresholds.csv`, and `day7_temporal_test_metrics.csv` for the underlying tables.
+See `monthly_claim_frequency.csv`, `validation_threshold_analysis.csv`, and `temporal_test_metrics.csv` for the underlying tables.
